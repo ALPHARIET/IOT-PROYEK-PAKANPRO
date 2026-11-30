@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Kelompok IoT Informatika UNIB - Lab 3 Minggu 5",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 150, "left": 280, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potWater", "top": 20, "left": 50, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 20, "left": 550, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btnManual", "top": 20, "left": 300, "attrs": { "color": "blue" } },
+    { "type": "wokwi-resistor", "id": "rPump", "top": 395, "left": 335, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledPump", "top": 395, "left": 415, "attrs": { "color": "red" } },
+    { "type": "wokwi-relay-module", "id": "relayPump", "top": 250, "left": 45, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "potWater:SIG", "esp:D34", "purple", [] ],
+    [ "potWater:VCC", "esp:3V3", "red", [] ],
+    [ "potWater:GND", "esp:GND.1", "black", [] ],
+    [ "dht1:SDA", "esp:D4", "blue", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [] ],
+    [ "dht1:GND", "esp:GND.2", "black", [] ],
+    [ "btnManual:1.l", "esp:D15", "blue", [] ],
+    [ "btnManual:2.l", "esp:GND.2", "black", [] ],
+    [ "esp:D26", "rPump:1", "red", [] ],
+    [ "rPump:2", "ledPump:A", "red", [] ],
+    [ "ledPump:C", "esp:GND.1", "black", [] ],
+    [ "relayPump:IN", "esp:D26", "red", [] ],
+    [ "relayPump:GND", "esp:GND.1", "black", [] ],
+    [ "relayPump:VCC", "esp:VIN", "red", [] ]
+  ]
+}

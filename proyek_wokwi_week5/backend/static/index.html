@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab-3 IoT — Monitor Banjir & Kendali Pompa WS</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1324;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 2px;
+    }
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+    .dot.ok { background: var(--green); }
+    .alert-banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      font-weight: 600;
+    }
+    .alert-banner.active { display: flex; justify-content: space-between; align-items: center; }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    select, input {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-on { background: var(--green); color: #052e16; }
+    .btn-off { background: var(--red); color: #fff; }
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-box .val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .stat-box .lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .chart-wrap {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    svg { width: 100%; height: 170px; display: block; }
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-http { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .badge-ws { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+    .badge-on { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .badge-off { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    .badge-alert { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+    .log-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      max-height: 160px;
+      overflow-y: auto;
+      color: #cbd5e1;
+    }
+    a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Lab-3 IoT: Hybrid HTTP/REST &amp; WebSocket Full-Duplex Dashboard</h1>
+        <div class="subtitle">
+          FastAPI + Pydantic + WS Push Actuator Control &bull;
+          <a href="/docs" target="_blank">Buka Swagger UI (/docs)</a> &bull;
+          <a href="/api/v1/stats" target="_blank">/api/v1/stats</a> &bull;
+          <a href="/latest" target="_blank">/latest</a>
+        </div>
+      </div>
+      <div class="status-group">
+        <span class="pill"><span id="dashDot" class="dot"></span> Dashboard WS: <span id="dashStatus">Connecting</span></span>
+        <span class="pill"><span id="devDot" class="dot"></span> Device WS: <span id="devStatus">0 online</span></span>
+      </div>
+    </header>
+
+    <div id="floodBanner" class="alert-banner">
+      <span id="floodText">PERINGATAN BANJIR: Tinggi muka air &ge; 150.0 cm — AUTO_FLOOD_GUARD aktif!</span>
+      <span class="badge badge-alert">AUTO_FLOOD_GUARD</span>
+    </div>
+
+    <section class="grid-kpi">
+      <div class="card">
+        <div class="kpi-label">Tinggi Muka Air</div>
+        <div class="kpi-value" id="kpiWater">-- cm</div>
+        <div class="kpi-sub" id="kpiWaterSub">Ambang banjir: 150.0 cm</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Suhu Udara (DHT22)</div>
+        <div class="kpi-value" id="kpiTemp">-- &deg;C</div>
+        <div class="kpi-sub">Rentang valid: -40.0 s.d. 85.0 &deg;C</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Kelembapan Relatif</div>
+        <div class="kpi-value" id="kpiHum">-- %</div>
+        <div class="kpi-sub" id="kpiTransport">Transport terakhir: --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Status Pompa &amp; Latensi WS</div>
+        <div class="kpi-value" id="kpiPump">OFF</div>
+        <div class="kpi-sub" id="kpiLatency">[WS-PUSH] ACK RTT: -- ms</div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2>Kendali Aktuator Pompa (WebSocket Push)</h2>
+        <div class="control-row">
+          <label for="nodeInput">Node ID:</label>
+          <input id="nodeInput" type="text" value="esp32-bengkulu-01" />
+          <button class="btn-on" id="btnPumpOn" type="button">Nyalakan Pompa</button>
+          <button class="btn-off" id="btnPumpOff" type="button">Matikan Pompa</button>
+        </div>
+        <div class="log-box" id="cmdLog">[INFO] Menunggu event [WS-PUSH] dan ACK...</div>
+
+        <div class="chart-wrap">
+          <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--muted); margin-bottom:4px;">
+            <span>Grafik Tinggi Muka Air (cm)</span>
+            <span style="color:#fca5a5;">Garis merah = 150 cm (Auto Flood Guard)</span>
+          </div>
+          <svg id="waterChart" viewBox="0 0 520 150" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="margin:0;">Statistik C6 (50 Rekaman Terakhir)</h2>
+          <button class="btn-secondary" id="btnRefreshStats" type="button">Refresh /api/v1/stats</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="val" id="statAvg">--</div>
+            <div class="lbl">Rata-rata (cm)</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="statMin">--</div>
+            <div class="lbl">Minimum (cm)</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="statMax">--</div>
+            <div class="lbl">Maksimum (cm)</div>
+          </div>
+        </div>
+        <div class="kpi-sub" id="statMeta" style="margin-top:10px;">Sampel: 0 / 50 &bull; Alert banjir: 0</div>
+
+        <h2 style="margin-top:16px;">Alur Protokol Hibrida</h2>
+        <div class="kpi-sub" style="line-height:1.6;">
+          &bull; <code>seq</code> ganjil: <strong>HTTP POST</strong> <code>/api/v1/telemetry</code> (overhead header teks)<br/>
+          &bull; <code>seq</code> genap: <strong>WebSocket</strong> <code>/ws/device/{id}</code> (frame 2-6 B)<br/>
+          &bull; Kendali browser: <code>/ws/dashboard</code> &rarr; <code>push_command_to_device()</code> &rarr; <code>ACK</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Riwayat Telemetri Masuk Real-Time</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Seq</th>
+              <th>Node ID</th>
+              <th>Transport</th>
+              <th>Suhu (&deg;C)</th>
+              <th>Kelembapan (%)</th>
+              <th>Muka Air (cm)</th>
+              <th>Pompa</th>
+              <th>Status Banjir</th>
+            </tr>
+          </thead>
+          <tbody id="telemetryBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const telemetryRows = [];
+    const pendingClientCmds = new Map();
+    let ws = null;
+
+    const dashDot = document.getElementById("dashDot");
+    const dashStatus = document.getElementById("dashStatus");
+    const devDot = document.getElementById("devDot");
+    const devStatus = document.getElementById("devStatus");
+    const floodBanner = document.getElementById("floodBanner");
+    const floodText = document.getElementById("floodText");
+    const nodeInput = document.getElementById("nodeInput");
+    const cmdLog = document.getElementById("cmdLog");
+    const telemetryBody = document.getElementById("telemetryBody");
+
+    function appendLog(line) {
+      const time = new Date().toLocaleTimeString("id-ID", { hour12: false });
+      const div = document.createElement("div");
+      div.textContent = `[${time}] ${line}`;
+      cmdLog.prepend(div);
+      while (cmdLog.children.length > 40) {
+        cmdLog.removeChild(cmdLog.lastChild);
+      }
+    }
+
+    function updateDeviceBadge(connectedDevices) {
+      const count = connectedDevices.length;
+      devDot.classList.toggle("ok", count > 0);
+      devStatus.textContent = count > 0 ? `${connectedDevices.join(", ")} (online)` : "0 online";
+      if (count > 0 && !connectedDevices.includes(nodeInput.value.trim())) {
+        nodeInput.value = connectedDevices[0];
+      }
+    }
+
+    function renderChart() {
+      const svg = document.getElementById("waterChart");
+      const width = 520;
+      const height = 150;
+      const pad = 12;
+      const slice = telemetryRows.slice(-30);
+      const maxVal = Math.max(200, ...slice.map((r) => Number(r.water_level_cm) || 0));
+      const yFor = (val) => height - pad - ((val / maxVal) * (height - pad * 2));
+      const thresholdY = yFor(150);
+
+      let parts = [
+        `<line x1="0" y1="${thresholdY.toFixed(1)}" x2="${width}" y2="${thresholdY.toFixed(1)}" stroke="#ef4444" stroke-dasharray="5,4" stroke-width="1.5" />`
+      ];
+
+      if (slice.length >= 2) {
+        const stepX = (width - pad * 2) / Math.max(1, slice.length - 1);
+        const pts = slice.map((r, i) => {
+          const x = pad + i * stepX;
+          const y = yFor(Number(r.water_level_cm) || 0);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+        parts.push(`<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${pts}" />`);
+      }
+
+      slice.forEach((r, i) => {
+        const stepX = slice.length > 1 ? (width - pad * 2) / (slice.length - 1) : 0;
+        const x = slice.length > 1 ? pad + i * stepX : width / 2;
+        const val = Number(r.water_level_cm) || 0;
+        const y = yFor(val);
+        const color = val >= 150 ? "#ef4444" : "#38bdf8";
+        parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${color}" />`);
+      });
+
+      svg.innerHTML = parts.join("");
+    }
+
+    function addTelemetryRow(record) {
+      telemetryRows.push(record);
+      if (telemetryRows.length > 100) telemetryRows.shift();
+
+      document.getElementById("kpiWater").textContent = `${Number(record.water_level_cm).toFixed(1)} cm`;
+      document.getElementById("kpiTemp").textContent = `${Number(record.temp_c).toFixed(1)} °C`;
+      document.getElementById("kpiHum").textContent = `${Number(record.hum_pct).toFixed(1)} %`;
+      document.getElementById("kpiTransport").textContent = `Transport terakhir: ${record.transport || "WS"}`;
+      if (record.pump_state) {
+        document.getElementById("kpiPump").textContent = record.pump_state;
+      }
+
+      const isFlood = Boolean(record.alert) || Number(record.water_level_cm) >= 150.0;
+      floodBanner.classList.toggle("active", isFlood);
+      if (isFlood) {
+        floodText.textContent = `PERINGATAN BANJIR (${record.node_id}): Tinggi muka air ${Number(record.water_level_cm).toFixed(1)} cm >= 150.0 cm!`;
+      }
+
+      const tr = document.createElement("tr");
+      const isHttp = record.transport === "HTTP_POST";
+      tr.innerHTML = `
+        <td>#${record.seq}</td>
+        <td>${record.node_id}</td>
+        <td><span class="badge ${isHttp ? "badge-http" : "badge-ws"}">${record.transport || "WEBSOCKET"}</span></td>
+        <td>${Number(record.temp_c).toFixed(1)}</td>
+        <td>${Number(record.hum_pct).toFixed(1)}</td>
+        <td>${Number(record.water_level_cm).toFixed(1)}</td>
+        <td><span class="badge ${record.pump_state === "ON" ? "badge-on" : "badge-off"}">${record.pump_state || "OFF"}</span></td>
+        <td>${isFlood ? '<span class="badge badge-alert">BANJIR</span>' : '<span class="badge badge-off">AMAN</span>'}</td>
+      `;
+      telemetryBody.prepend(tr);
+      while (telemetryBody.children.length > 40) {
+        telemetryBody.removeChild(telemetryBody.lastChild);
+      }
+
+      renderChart();
+      refreshStats();
+    }
+
+    async function refreshStats() {
+      try {
+        const res = await fetch("/api/v1/stats");
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById("statAvg").textContent = data.avg_water_level_cm ?? "--";
+        document.getElementById("statMin").textContent = data.min_water_level_cm ?? "--";
+        document.getElementById("statMax").textContent = data.max_water_level_cm ?? "--";
+        document.getElementById("statMeta").textContent =
+          `Sampel: ${data.sample_count} / ${data.window_size} • Alert banjir: ${data.alert_count}`;
+      } catch (err) {
+        console.error("Failed to fetch stats:", err);
+      }
+    }
+
+    function sendPumpCommand(state) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        appendLog("[WARN] WebSocket dashboard belum terhubung.");
+        return;
+      }
+      const nodeId = nodeInput.value.trim() || "esp32-bengkulu-01";
+      const cmdId = `ui-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      const clientTs = performance.now();
+      pendingClientCmds.set(cmdId, clientTs);
+
+      ws.send(JSON.stringify({
+        type: "PUMP_CMD",
+        cmd_id: cmdId,
+        node_id: nodeId,
+        pump_state: state,
+        source: "WEB_DASHBOARD",
+        client_ts_ms: clientTs,
+      }));
+      appendLog(`[UI-SEND] Mengirim perintah pompa ${state} ke ${nodeId} (${cmdId})`);
+    }
+
+    function connectDashboardWs() {
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      ws = new WebSocket(`${proto}://${location.host}/ws/dashboard`);
+
+      ws.onopen = () => {
+        dashDot.classList.add("ok");
+        dashStatus.textContent = "Terhubung";
+        appendLog("[WS-DASHBOARD] Terhubung ke server.");
+      };
+
+      ws.onclose = () => {
+        dashDot.classList.remove("ok");
+        dashStatus.textContent = "Terputus (reconnect...)";
+        setTimeout(connectDashboardWs, 2000);
+      };
+
+      ws.onmessage = (evt) => {
+        const msg = JSON.parse(evt.data);
+        if (msg.type === "SNAPSHOT") {
+          telemetryBody.innerHTML = "";
+          telemetryRows.length = 0;
+          updateDeviceBadge(msg.data.connected_devices || []);
+          (msg.data.history || []).forEach(addTelemetryRow);
+          refreshStats();
+        } else if (msg.type === "TELEMETRY") {
+          addTelemetryRow(msg.data);
+        } else if (msg.type === "DEVICE_STATUS") {
+          updateDeviceBadge(msg.data.connected_devices || []);
+          appendLog(`[DEVICE] ${msg.data.node_id} ${msg.data.connected ? "terhubung" : "terputus"}`);
+        } else if (msg.type === "COMMAND_PUSHED") {
+          const d = msg.data;
+          document.getElementById("kpiPump").textContent = d.pump_state;
+          appendLog(`[WS-PUSH] ${d.node_id} -> ${d.pump_state} via ${d.source} (delivered=${d.delivered})`);
+        } else if (msg.type === "ACK") {
+          const d = msg.data;
+          document.getElementById("kpiPump").textContent = d.pump_state;
+          let uiLatency = null;
+          if (d.cmd_id && pendingClientCmds.has(d.cmd_id)) {
+            uiLatency = (performance.now() - pendingClientCmds.get(d.cmd_id)).toFixed(2);
+            pendingClientCmds.delete(d.cmd_id);
+          }
+          const shownMs = uiLatency ?? d.rtt_ms ?? "--";
+          document.getElementById("kpiLatency").textContent = `[WS-PUSH] ACK RTT: ${shownMs} ms`;
+          appendLog(`[ACK] ${d.node_id} pompa=${d.pump_state} source=${d.source} RTT=${shownMs} ms`);
+        }
+      };
+    }
+
+    document.getElementById("btnPumpOn").addEventListener("click", () => sendPumpCommand("ON"));
+    document.getElementById("btnPumpOff").addEventListener("click", () => sendPumpCommand("OFF"));
+    document.getElementById("btnRefreshStats").addEventListener("click", refreshStats);
+
+    connectDashboardWs();
+    refreshStats();
+  </script>
+</body>
+</html>
