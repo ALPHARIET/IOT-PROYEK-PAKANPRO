@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "Praktikum IoT Minggu 6",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp", "top": -4.8, "left": -14.4, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -105.6, "left": 163.2, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "soil", "top": 120, "left": 172.8, "attrs": {} },
+    { "type": "wokwi-led", "id": "pump", "top": 14.4, "left": 201.6, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 52.8, "left": 192, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "dht:VCC", "red", [] ],
+    [ "esp:GND.1", "dht:GND", "black", [] ],
+    [ "esp:4", "dht:SDA", "green", [] ],
+    [ "esp:3V3", "soil:VCC", "red", [] ],
+    [ "esp:GND.1", "soil:GND", "black", [] ],
+    [ "esp:34", "soil:SIG", "blue", [] ],
+    [ "esp:26", "r1:1", "orange", [] ],
+    [ "r1:2", "pump:A", "orange", [] ],
+    [ "pump:C", "esp:GND.1", "black", [] ]
+  ]
+}

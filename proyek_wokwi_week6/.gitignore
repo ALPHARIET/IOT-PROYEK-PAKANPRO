@@ -1,0 +1,6 @@
+.pio/
+.vscode/.browse.c
+.vscode/c_cpp_properties.json
+__pycache__/
+.venv/
+mosquitto/data/
