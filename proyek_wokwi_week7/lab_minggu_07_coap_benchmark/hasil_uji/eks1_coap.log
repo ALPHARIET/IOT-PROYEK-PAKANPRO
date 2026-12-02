@@ -1,0 +1,43 @@
+$ python coap_client_demo.py --mode discover
+GET /.well-known/core [CON] -> 2.05 Content (3.4 ms)
+</.well-known/core>;ct="40",
+</sensor/water>;title="Water Sensor";rt="unib.sensor.water";obs="";ct="50",
+</sensor/battery>;title="Battery Sensor";rt="unib.sensor.battery";ct="50",
+</actuator/siren>;title="Siren Actuator";rt="unib.actuator.siren";ct="50"
+
+$ python coap_client_demo.py --mode get
+GET /sensor/water [CON] -> 2.05 Content (1.9 ms)
+{"seq":1,"water_cm":138.4}
+
+$ python coap_client_demo.py --mode get --non
+GET /sensor/water [NON] -> 2.05 Content (4.2 ms)
+{"seq":1,"water_cm":138.4}
+
+$ python coap_client_demo.py --mode put --payload ON
+PUT /actuator/siren [CON] -> 2.04 Changed (2.2 ms)
+{"siren":"ON"}
+
+$ python coap_client_demo.py --mode observe --count 5
+[OBS AWAL] {"seq":1,"water_cm":138.4} observe=0
+[OBS PUSH] + 0.04 s {"seq":2,"water_cm":155.7} observe=1
+[OBS PUSH] + 3.06 s {"seq":3,"water_cm":169.3} observe=2
+[OBS PUSH] + 6.06 s {"seq":4,"water_cm":164.4} observe=3
+[OBS PUSH] + 9.07 s {"seq":5,"water_cm":153.4} observe=4
+[OBS PUSH] +12.08 s {"seq":6,"water_cm":125.2} observe=5
+
+$ python coap_client_demo.py --mode battery-get
+GET /sensor/battery [CON] -> 2.05 Content (1.9 ms)
+{"battery_v":3.72,"battery_pct":60.0,"low_batt_v":3.4,"low":false}
+
+$ python coap_client_demo.py --mode battery-put --payload {"low_batt_v": 3.8}
+PUT /sensor/battery [CON] -> 2.04 Changed (1.8 ms)
+{"battery_v":3.72,"battery_pct":60.0,"low_batt_v":3.8,"low":true}
+
+$ python coap_client_demo.py --mode battery-get
+GET /sensor/battery [CON] -> 2.05 Content (1.7 ms)
+{"battery_v":3.72,"battery_pct":60.0,"low_batt_v":3.8,"low":true}
+
+$ python coap_client_demo.py --mode battery-put --payload {"low_batt_v": 9}
+PUT /sensor/battery [CON] -> 4.00 Bad Request (2.0 ms)
+{"error":"low_batt_v harus 3.0 sampai 4.2"}
+

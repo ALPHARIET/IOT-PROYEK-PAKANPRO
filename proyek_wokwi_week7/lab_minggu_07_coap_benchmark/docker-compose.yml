@@ -1,0 +1,30 @@
+name: lab_minggu_07_coap_benchmark
+
+services:
+  http-server:
+    build: .
+    command: uvicorn http_server:app --host 0.0.0.0 --port 8000 --log-level warning
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "127.0.0.1:1883:1883"
+
+  coap-server:
+    build: .
+    command: python3 coap_server.py
+    ports:
+      - "127.0.0.1:5683:5683/udp"
+
+  bench-client:
+    build: .
+    container_name: lab5_bench_client
+    command: sleep infinity
+    init: true
+    # Hanya kontainer ini yang boleh mengubah jaringan (tc netem).
+    cap_add: [NET_ADMIN]
+    depends_on: [http-server, mosquitto, coap-server]

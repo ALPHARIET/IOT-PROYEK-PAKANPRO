@@ -1,0 +1,19 @@
+label,protocol,samples,success,delivery_pct,mean_ms,p50_ms,p95_ms,app_hdr_bytes
+A_baseline_0loss_0ms,HTTP POST (Close),100,100,100.0,12.85,10.2,18.76,185
+A_baseline_0loss_0ms,HTTP POST (Keep-Alive),100,100,100.0,6.7,5.7,9.89,185
+A_baseline_0loss_0ms,MQTT QoS 0,100,100,100.0,0.3,0.28,0.43,32
+A_baseline_0loss_0ms,MQTT QoS 1,100,100,100.0,0.32,0.3,0.49,34
+A_baseline_0loss_0ms,CoAP CON,100,100,100.0,0.86,0.79,1.26,18
+A_baseline_0loss_0ms,CoAP NON,100,100,100.0,0.78,0.71,1.16,18
+B_cellular_5loss_100ms,HTTP POST (Close),100,100,100.0,311.91,225.24,580.85,185
+B_cellular_5loss_100ms,HTTP POST (Keep-Alive),100,100,100.0,144.13,116.68,401.51,185
+B_cellular_5loss_100ms,MQTT QoS 0,100,100,100.0,127.88,111.6,128.66,32
+B_cellular_5loss_100ms,MQTT QoS 1,100,100,100.0,125.0,111.54,128.32,34
+B_cellular_5loss_100ms,CoAP CON,100,99,99.0,248.01,111.73,1810.98,18
+B_cellular_5loss_100ms,CoAP NON,100,95,95.0,107.82,106.44,127.99,18
+C_poor_15loss_200ms,HTTP POST (Close),100,99,99.0,779.31,470.94,1772.21,185
+C_poor_15loss_200ms,HTTP POST (Keep-Alive),100,100,100.0,327.01,224.34,654.83,185
+C_poor_15loss_200ms,MQTT QoS 0,100,100,100.0,302.31,222.59,638.17,32
+C_poor_15loss_200ms,MQTT QoS 1,100,100,100.0,281.42,223.13,641.16,34
+C_poor_15loss_200ms,CoAP CON,100,96,96.0,779.31,223.77,3132.57,18
+C_poor_15loss_200ms,CoAP NON,100,82,82.0,204.58,203.35,249.59,18
