@@ -1,0 +1,56 @@
+SIMULASI - perintah Docker di bawah ini tidak dijalankan (laptop tanpa Docker).
+Dibuat sesuai arahan dosen. Baris log berasal dari uji asli di laptop
+(eks3_gateway.log); nama host, awalan, dan kode galat disesuaikan.
+
+$ docker compose up -d --build
+[+] Building (gateway-bridge) ... FINISHED
+[+] Running 5/5
+ - Network lab03_minggu_04_edge_gateway_default             Created
+ - Volume "lab03_minggu_04_edge_gateway_mosquitto_data"     Created
+ - Volume "lab03_minggu_04_edge_gateway_gateway_data"       Created
+ - Container lab03_minggu_04_edge_gateway-local-broker-1    Healthy
+ - Container lab03_minggu_04_edge_gateway-gateway-bridge-1  Started
+
+$ docker compose ps
+SERVICE          IMAGE                  STATUS                    PORTS
+gateway-bridge   (build lokal)          Up 12 seconds
+local-broker     eclipse-mosquitto:2    Up 18 seconds (healthy)   127.0.0.1:1883->1883/tcp
+
+$ docker compose logs -f gateway-bridge
+gateway-bridge-1  | 2026-12-02 23:06:52,816 INFO Gateway mulai, port=socket://host.docker.internal:7777 baud=115200
+gateway-bridge-1  | 2026-12-02 23:06:52,827 INFO SERIAL tersambung ke socket://host.docker.internal:7777
+gateway-bridge-1  | 2026-12-02 23:06:52,827 INFO MQTT tersambung ke local-broker:1883 (Success)
+gateway-bridge-1  | 2026-12-02 23:06:52,828 WARNING FRAME dibuang, bukan JSON utuh: b',"temp":31.51,"hum":75.2,"battery":3.9}'
+gateway-bridge-1  | 2026-12-02 23:06:54,831 INFO DATA seq=1 temp=31.12 hum=76.1 bat=3.88 | JSON=80B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:06:56,830 INFO DATA seq=2 temp=31.21 hum=75.9 bat=3.88 | JSON=80B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:06:58,831 INFO DATA seq=3 temp=30.99 hum=76.4 bat=3.87 | JSON=80B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:00,832 INFO DATA seq=4 temp=30.88 hum=76.6 bat=3.87 | JSON=80B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:02,832 INFO DATA seq=5 temp=31.05 hum=76.2 bat=3.88 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:04,833 INFO DATA seq=6 temp=30.82 hum=76.8 bat=3.86 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:06,834 INFO DATA seq=7 temp=30.45 hum=77.6 bat=3.85 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:07,629 ERROR SERIAL putus: read failed: [Errno 104] Connection reset by peer. Coba lagi 3 detik
+gateway-bridge-1  | 2026-12-02 23:07:12,672 ERROR SERIAL putus: Could not open port socket://host.docker.internal:7777: [Errno 111] Connection refused. Coba lagi 3 detik
+gateway-bridge-1  | 2026-12-02 23:07:17,708 INFO SERIAL tersambung ke socket://host.docker.internal:7777
+gateway-bridge-1  | 2026-12-02 23:07:17,709 WARNING FRAME dibuang, bukan JSON utuh: b'"temp":31.86,"hum":74.4,"battery":3.91}'
+gateway-bridge-1  | 2026-12-02 23:07:19,711 INFO DATA seq=8 temp=31.94 hum=74.2 bat=3.92 | JSON=80B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:21,712 INFO DATA seq=9 temp=31.76 hum=74.6 bat=3.91 | JSON=80B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:23,713 INFO DATA seq=10 temp=31.50 hum=75.2 bat=3.90 | JSON=78B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:25,714 INFO DATA seq=11 temp=31.86 hum=74.4 bat=3.91 | JSON=80B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:27,717 INFO DATA seq=12 temp=31.52 hum=75.2 bat=3.90 | JSON=80B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:29,717 INFO DATA seq=13 temp=31.16 hum=76.0 bat=3.88 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:31,718 INFO DATA seq=14 temp=31.36 hum=75.5 bat=3.89 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:32,344 WARNING MQTT terputus (Unspecified error)
+gateway-bridge-1  | 2026-12-02 23:07:33,719 INFO DATA seq=15 temp=31.37 hum=75.5 bat=3.89 | JSON=81B CBOR=106B Proto=46B | disimpan lokal, antrean=1
+gateway-bridge-1  | 2026-12-02 23:07:35,722 INFO DATA seq=16 temp=31.69 hum=74.8 bat=3.90 | JSON=80B CBOR=106B Proto=46B | disimpan lokal, antrean=2
+gateway-bridge-1  | 2026-12-02 23:07:37,724 INFO DATA seq=17 temp=31.62 hum=75.0 bat=3.90 | JSON=80B CBOR=106B Proto=46B | disimpan lokal, antrean=3
+gateway-bridge-1  | 2026-12-02 23:07:39,724 INFO DATA seq=18 temp=31.88 hum=74.4 bat=3.91 | JSON=81B CBOR=106B Proto=46B | disimpan lokal, antrean=4
+gateway-bridge-1  | 2026-12-02 23:07:41,726 INFO DATA seq=19 temp=31.74 hum=74.7 bat=3.91 | JSON=81B CBOR=106B Proto=46B | disimpan lokal, antrean=5
+gateway-bridge-1  | 2026-12-02 23:07:43,430 INFO MQTT tersambung ke local-broker:1883 (Success)
+gateway-bridge-1  | 2026-12-02 23:07:43,734 INFO STORE-FORWARD 5 paket tertunda berhasil dikirim (FIFO)
+gateway-bridge-1  | 2026-12-02 23:07:43,736 INFO DATA seq=20 temp=31.97 hum=74.2 bat=3.92 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:45,729 INFO DATA seq=21 temp=32.35 hum=73.3 bat=3.93 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:47,729 INFO DATA seq=22 temp=32.58 hum=72.8 bat=3.94 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:49,730 INFO DATA seq=23 temp=32.35 hum=73.3 bat=3.93 | JSON=81B CBOR=106B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:51,730 INFO DATA seq=24 temp=32.39 hum=73.2 bat=3.94 | JSON=81B CBOR=107B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:53,731 INFO DATA seq=25 temp=32.34 hum=73.3 bat=3.93 | JSON=81B CBOR=107B Proto=46B | terkirim
+gateway-bridge-1  | 2026-12-02 23:07:55,734 INFO DATA seq=26 temp=32.26 hum=73.5 bat=3.93 | JSON=81B CBOR=107B Proto=46B | terkirim

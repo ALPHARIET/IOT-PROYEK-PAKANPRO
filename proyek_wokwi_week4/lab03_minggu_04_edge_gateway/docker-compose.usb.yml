@@ -1,0 +1,9 @@
+# Tambahan untuk ESP32 fisik di Linux / Raspberry Pi.
+services:
+  gateway-bridge:
+    devices:
+      - "/dev/ttyUSB0:/dev/ttyUSB0"
+    group_add:
+      - dialout
+    environment:
+      SERIAL_PORT: /dev/ttyUSB0

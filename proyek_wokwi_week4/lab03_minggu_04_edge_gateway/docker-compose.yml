@@ -1,0 +1,40 @@
+# Mode simulator (Windows/macOS/Linux): data serial datang lewat TCP dari host.
+# Untuk ESP32 asli di Linux, tambahkan berkas docker-compose.usb.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.usb.yml up -d --build
+name: lab03_minggu_04_edge_gateway
+
+services:
+  local-broker:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/broker/version", "-C", "1", "-W", "3"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  gateway-bridge:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      local-broker:
+        condition: service_healthy
+    environment:
+      SERIAL_PORT: socket://host.docker.internal:7777
+      MQTT_HOST: local-broker
+      DATA_DIR: /app/data
+      RETRY_DELAY: "3"
+      TZ: Asia/Jakarta
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - gateway_data:/app/data
+
+volumes:
+  mosquitto_data:
+  gateway_data:

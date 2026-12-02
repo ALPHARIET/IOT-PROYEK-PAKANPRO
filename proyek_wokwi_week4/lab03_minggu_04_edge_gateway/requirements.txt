@@ -1,0 +1,4 @@
+pyserial==3.5
+cbor2==6.3.0
+protobuf==7.36.2
+paho-mqtt==2.2.0

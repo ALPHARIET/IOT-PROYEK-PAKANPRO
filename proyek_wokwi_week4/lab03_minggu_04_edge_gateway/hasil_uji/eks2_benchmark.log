@@ -1,0 +1,20 @@
+﻿Run 1
+JSON=143B (4.03us) | CBOR=110B (3.40us) | Proto=50B (0.42us)
+Reduksi vs JSON: CBOR=23.1% | Proto=65.0%
+Tambahan: JSON tanpa spasi=128B | Proto termasuk isi objek=2.03us
+Run 2
+JSON=143B (4.18us) | CBOR=110B (1.93us) | Proto=50B (0.72us)
+Reduksi vs JSON: CBOR=23.1% | Proto=65.0%
+Tambahan: JSON tanpa spasi=128B | Proto termasuk isi objek=1.41us
+Run 3
+JSON=143B (4.67us) | CBOR=110B (2.51us) | Proto=50B (0.54us)
+Reduksi vs JSON: CBOR=23.1% | Proto=65.0%
+Tambahan: JSON tanpa spasi=128B | Proto termasuk isi objek=1.31us
+Run 4
+JSON=143B (4.73us) | CBOR=110B (1.91us) | Proto=50B (0.39us)
+Reduksi vs JSON: CBOR=23.1% | Proto=65.0%
+Tambahan: JSON tanpa spasi=128B | Proto termasuk isi objek=1.35us
+Run 5
+JSON=143B (3.48us) | CBOR=110B (1.78us) | Proto=50B (0.41us)
+Reduksi vs JSON: CBOR=23.1% | Proto=65.0%
+Tambahan: JSON tanpa spasi=128B | Proto termasuk isi objek=1.33us

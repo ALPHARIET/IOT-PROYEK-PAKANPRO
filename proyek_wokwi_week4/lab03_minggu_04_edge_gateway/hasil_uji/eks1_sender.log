@@ -1,0 +1,22 @@
+[sender] siap di socket://127.0.0.1:7777
+[sender] gateway tersambung dari 127.0.0.1
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":3,"temp":31.69,"hum":74.8,"battery":3.9}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":5,"temp":31.79,"hum":74.6,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":7,"temp":31.8,"hum":74.5,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":9,"temp":31.7,"hum":74.8,"battery":3.9}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":11,"temp":31.65,"hum":74.9,"battery":3.9}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":13,"temp":31.53,"hum":75.2,"battery":3.9}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":15,"temp":31.82,"hum":74.5,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":17,"temp":31.77,"hum":74.6,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":19,"temp":31.83,"hum":74.5,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":21,"temp":31.71,"hum":74.7,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":23,"temp":31.35,"hum":75.6,"battery":3.89}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":25,"temp":31.21,"hum":75.9,"battery":3.88}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":27,"temp":31.16,"hum":76.0,"battery":3.88}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":29,"temp":31.02,"hum":76.3,"battery":3.87}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":31,"temp":30.71,"hum":77.0,"battery":3.86}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":33,"temp":30.86,"hum":76.7,"battery":3.87}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":35,"temp":30.79,"hum":76.8,"battery":3.86}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":37,"temp":30.82,"hum":76.8,"battery":3.86}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":39,"temp":31.19,"hum":75.9,"battery":3.88}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":41,"temp":31.25,"hum":75.8,"battery":3.88}

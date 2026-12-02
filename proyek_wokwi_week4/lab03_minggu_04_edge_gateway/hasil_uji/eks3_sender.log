@@ -1,0 +1,30 @@
+[sender] siap di socket://127.0.0.1:7777
+[sender] gateway tersambung dari 127.0.0.1
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":3,"temp":31.12,"hum":76.1,"battery":3.88}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":5,"temp":31.21,"hum":75.9,"battery":3.88}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":7,"temp":30.99,"hum":76.4,"battery":3.87}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":9,"temp":30.88,"hum":76.6,"battery":3.87}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":11,"temp":31.05,"hum":76.2,"battery":3.88}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":13,"temp":30.82,"hum":76.8,"battery":3.86}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":15,"temp":30.45,"hum":77.6,"battery":3.85}
+[sender] siap di socket://127.0.0.1:7777
+[sender] gateway tersambung dari 127.0.0.1
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":2,"temp":31.94,"hum":74.2,"battery":3.92}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":4,"temp":31.76,"hum":74.6,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":6,"temp":31.5,"hum":75.2,"battery":3.9}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":8,"temp":31.86,"hum":74.4,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":10,"temp":31.52,"hum":75.2,"battery":3.9}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":12,"temp":31.16,"hum":76.0,"battery":3.88}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":14,"temp":31.36,"hum":75.5,"battery":3.89}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":16,"temp":31.37,"hum":75.5,"battery":3.89}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":18,"temp":31.69,"hum":74.8,"battery":3.9}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":20,"temp":31.62,"hum":75.0,"battery":3.9}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":22,"temp":31.88,"hum":74.4,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":24,"temp":31.74,"hum":74.7,"battery":3.91}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":26,"temp":31.97,"hum":74.2,"battery":3.92}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":28,"temp":32.35,"hum":73.3,"battery":3.93}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":30,"temp":32.58,"hum":72.8,"battery":3.94}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":32,"temp":32.35,"hum":73.3,"battery":3.93}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":34,"temp":32.39,"hum":73.2,"battery":3.94}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":36,"temp":32.34,"hum":73.3,"battery":3.93}
+[sender] kirim {"node_id":"ESP32_UNIB_01","timestamp":38,"temp":32.26,"hum":73.5,"battery":3.93}

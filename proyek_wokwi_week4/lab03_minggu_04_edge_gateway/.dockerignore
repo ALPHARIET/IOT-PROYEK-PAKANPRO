@@ -1,0 +1,5 @@
+__pycache__/
+data/
+hasil_uji/
+uji_tanpa_docker/
+esp32_sender_wokwi/
