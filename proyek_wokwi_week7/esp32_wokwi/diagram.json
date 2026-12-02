@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "author": "Tim PjBL Informatika UNIB - Minggu 7",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potBaterai", "top": -66, "left": -153.6, "attrs": { "value": "600" } },
+    { "type": "wokwi-hc-sr04", "id": "sensorAir", "top": -110, "left": 160, "attrs": { "distance": "200" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 164.4, "left": 130, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "ledSirene", "top": 100, "left": 190, "attrs": { "color": "red" } }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["potBaterai:VCC", "esp:3V3", "red", ["v26.9"]],
+    ["potBaterai:SIG", "esp:34", "green", ["v65.3"]],
+    ["potBaterai:GND", "esp:GND.1", "black", ["v151.7"]],
+    ["sensorAir:VCC", "esp:3V3", "red", ["v10", "h-226.9"]],
+    ["sensorAir:TRIG", "esp:23", "blue", ["v53.8"]],
+    ["sensorAir:ECHO", "esp:22", "purple", ["v63.4"]],
+    ["sensorAir:GND", "esp:GND.3", "black", ["v101.8"]],
+    ["esp:4", "r1:1", "orange", ["h14", "v26.1"]],
+    ["r1:2", "ledSirene:A", "orange", ["h26.2"]],
+    ["ledSirene:C", "esp:GND.3", "black", ["v10", "h-85", "v-65.7"]]
+  ]
+}

@@ -109,6 +109,27 @@ Akibatnya, angka HTTP dan MQTT pada skenario B dan C adalah hasil model, sehingg
 
 RTT MQTT QoS 0 diukur dari pesan dikirim sampai pesan yang sama kembali melalui langganan, karena QoS 0 tidak memiliki balasan. RTT MQTT QoS 1 diukur sampai PUBACK.
 
+### 3.4 Tambahan: Rangkaian Pos Pantau Air pada Wokwi
+
+Rangkaian ini adalah tambahan di luar modul dan tidak memengaruhi hasil benchmarking. Susunannya ditunjukkan pada Gambar 3.2 dan alokasi pinnya pada Tabel 3.3.
+
+![Gambar 3.2 Rangkaian Pos Pantau Air pada Simulator Wokwi](img/rangkaian_wokwi.png)
+
+*Gambar 3.2 Rangkaian Pos Pantau Air pada Simulator Wokwi*
+
+*Tabel 3.3 Alokasi Pin Rangkaian Pos Pantau Air*
+
+| Komponen | Pin Komponen | Pin ESP32 | Fungsi |
+|---|---|---|---|
+| Sensor jarak HC-SR04 | TRIG / ECHO | GPIO 23 / GPIO 22 | Mengukur tinggi air |
+| LED merah + resistor 220 Ω | Anoda | GPIO 4 | Sirene peringatan |
+| Potensiometer | SIG | GPIO 34 (ADC1) | Meniru tegangan baterai |
+| HC-SR04 / Potensiometer | VCC / GND | 3V3 / GND | Catu daya |
+
+Alur datanya: ESP32 mengirim JSON lewat serial setiap 3 detik. Program wokwi_bridge.py di laptop meneruskannya ke server CoAP dengan POST /sensor/water, lalu membaca /actuator/siren dan mengirim perintah ON atau OFF ke ESP32. LED juga menyala jika air mencapai 150 cm.
+
+Program wokwi_bridge.py sudah diuji dengan serial tiruan: empat data diterima server dengan kode 2.01 Created. Program ESP32 belum dijalankan di Wokwi; Gambar 3.2 hanya menampilkan susunan rangkaian.
+
 ## BAB IV: HASIL DAN PEMBAHASAN
 
 ### 4.1 Eksperimen 1: CoAP Discovery, GET, PUT, dan Observe
