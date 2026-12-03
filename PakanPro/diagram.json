@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "author": "Codex",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 170, "left": 385, "attrs": {} },
+    { "type": "wokwi-hx711", "id": "hx711", "top": 135, "left": 55, "attrs": { "type": "5kg" } },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 500, "left": 205, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "hx711:VCC", "red", [ "h-90", "v-145", "h-150" ] ],
+    [ "esp:GND.1", "hx711:GND", "black", [ "h-75", "v115", "h-165" ] ],
+    [ "esp:D18", "hx711:DT", "green", [ "h-115", "v-25", "h-110" ] ],
+    [ "esp:D19", "hx711:SCK", "blue", [ "h-115", "v-60", "h-110" ] ],
+    [ "esp:D2", "buzzer:2", "orange", [ "v205", "h-125" ] ],
+    [ "esp:GND.2", "buzzer:1", "black", [ "v235", "h-155" ] ]
+  ],
+  "dependencies": {}
+}
